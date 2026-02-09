@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
+import { Progress as ProgressBar } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/useToast';
 import { getProgressData } from '@/api/progress';
@@ -66,7 +66,7 @@ export function Progress() {
             <div className="space-y-2">
               <p className="text-sm text-muted-foreground">Days Smoke-Free</p>
               <p className="text-4xl font-bold text-primary">{data.daysSmokeFreee}</p>
-              <Progress value={Math.min((data.daysSmokeFreee / 365) * 100, 100)} className="h-2" />
+              <ProgressBar value={Math.min((data.daysSmokeFreee / 365) * 100, 100)} className="h-2" />
             </div>
           </CardContent>
         </Card>

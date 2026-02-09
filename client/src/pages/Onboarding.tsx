@@ -31,15 +31,6 @@ export function Onboarding() {
 
   const totalSteps = 6;
 
-  const handleNext = async (data: any) => {
-    setFormData({ ...formData, ...data });
-    if (step < totalSteps) {
-      setStep(step + 1);
-    } else {
-      await handleComplete();
-    }
-  };
-
   const handleComplete = async () => {
     try {
       setLoading(true);
@@ -58,6 +49,15 @@ export function Onboarding() {
       });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleNext = async (data: Record<string, unknown>) => {
+    setFormData({ ...formData, ...data });
+    if (step < totalSteps) {
+      setStep(step + 1);
+    } else {
+      await handleComplete();
     }
   };
 

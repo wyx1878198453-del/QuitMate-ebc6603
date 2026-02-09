@@ -27,11 +27,26 @@ export const getSettings = () => {
   // }
 };
 
+interface Settings {
+  messageFrequency?: string;
+  preferredTime?: string;
+  avatarVisible?: boolean;
+  healthDataSharing?: boolean;
+  communicationStyle?: string;
+  language?: string;
+  notifications?: boolean;
+}
+
+interface SettingsResponse {
+  success: boolean;
+  message: string;
+}
+
 // Description: Update user settings
 // Endpoint: PUT /api/settings
 // Request: { messageFrequency: string, preferredTime: string, avatarVisible: boolean, healthDataSharing: boolean, communicationStyle: string, language: string, notifications: boolean }
 // Response: { success: boolean, message: string }
-export const updateSettings = (settings: any) => {
+export const updateSettings = (settings: Settings): Promise<SettingsResponse> => {
   // Mocking the response
   return new Promise((resolve) => {
     setTimeout(() => {

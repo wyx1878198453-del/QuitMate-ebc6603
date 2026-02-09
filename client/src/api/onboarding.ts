@@ -1,10 +1,29 @@
 import api from './api';
 
+interface OnboardingRequest {
+  cigarettesPerDay?: number;
+  yearsSmoking?: number;
+  quitDate?: string;
+  motivationLevel?: number;
+  healthConditions?: string;
+  communicationFrequency?: string;
+  avatarStyle?: string;
+}
+
+interface OnboardingResponse {
+  success: boolean;
+  message: string;
+  quitPlan: {
+    quitDate: string;
+    dailyGoals: string[];
+  };
+}
+
 // Description: Submit onboarding data
 // Endpoint: POST /api/onboarding
 // Request: { cigarettesPerDay: number, yearsSmoking: number, quitDate: string, motivationLevel: number, healthConditions: string, communicationFrequency: string, avatarStyle: string }
 // Response: { success: boolean, message: string, quitPlan: Object }
-export const submitOnboarding = (data: any) => {
+export const submitOnboarding = (data: OnboardingRequest): Promise<OnboardingResponse> => {
   // Mocking the response
   return new Promise((resolve) => {
     setTimeout(() => {

@@ -14,12 +14,14 @@ export function Header() {
     navigate("/login")
   }
   return (
-    <header className="fixed top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
+    <header className="fixed top-0 z-50 w-full border-b bg-gradient-to-r from-background to-background/80 backdrop-blur-sm border-primary/10">
       <div className="flex h-16 items-center justify-between px-6">
-        <div className="text-xl font-bold" onClick={() => navigate("/")}>Home</div>
+        <div className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent cursor-pointer" onClick={() => navigate("/")}>
+          QuitMate
+        </div>
         <div className="flex items-center gap-4">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" onClick={handleLogout}>
+          <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout">
             <LogOut className="h-5 w-5" />
           </Button>
         </div>
